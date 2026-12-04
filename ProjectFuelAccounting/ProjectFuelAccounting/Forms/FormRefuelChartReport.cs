@@ -1,0 +1,57 @@
+﻿using ProjectFuelAccounting.Reports;
+using Unity;
+
+namespace ProjectFuelAccounting.Forms;
+
+public partial class FormRefuelChartReport : Form
+{
+    private string _fileName = string.Empty;
+    private readonly IUnityContainer _container;
+
+    public FormRefuelChartReport(IUnityContainer container)
+    {
+        InitializeComponent();
+        _container = container ?? throw new ArgumentNullException(nameof(container));
+    }
+
+    private void ButtonSelectFileName_Click(object? sender, EventArgs e)
+    {
+        using var sfd = new SaveFileDialog
+        {
+            Filter = "Pdf Files | *.pdf"
+        };
+
+        if (sfd.ShowDialog() == DialogResult.OK)
+        {
+            _fileName = sfd.FileName;
+            labelFileName.Text = Path.GetFileName(_fileName);
+        }
+    }
+
+    private void ButtonCreate_Click(object? sender, EventArgs e)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(_fileName))
+            {
+                throw new Exception("Отсутствует имя файла для отчета");
+            }
+
+            if (_container.Resolve<ChartReport>().CreateChart(_fileName, dateTimePickerDate.Value))
+            {
+                MessageBox.Show("Документ сформирован", "Формирование документа",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("Возникли ошибки при формировании документа. Подробности в логах",
+                    "Формирование документа", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "Ошибка при создании отчета",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+}
