@@ -6,6 +6,7 @@ namespace ProjectFuelAccounting.Reports;
 
 internal class TableReport
 {
+    private readonly ICarRepository _carRepository;
     private readonly IRefuelRepository _refuelRepository;
     private readonly IShiftRepository _shiftRepository;
     private readonly ILogger<TableReport> _logger;
@@ -13,10 +14,12 @@ internal class TableReport
     private static readonly string[] HeaderRow = ["Водитель", "Дата", "Заправлено (л)", "Израсходовано (л)"];
 
     public TableReport(
+        ICarRepository carRepository,
         IRefuelRepository refuelRepository,
         IShiftRepository shiftRepository,
         ILogger<TableReport> logger)
     {
+        _carRepository = carRepository ?? throw new ArgumentNullException(nameof(carRepository));
         _refuelRepository = refuelRepository ?? throw new ArgumentNullException(nameof(refuelRepository));
         _shiftRepository = shiftRepository ?? throw new ArgumentNullException(nameof(shiftRepository));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
@@ -29,8 +32,12 @@ internal class TableReport
             filePath, carId, startDate, endDate);
         try
         {
+            var car = _carRepository.ReadCars().FirstOrDefault(x => x.Id == carId);
+            var carInfo = car?.CarNumber ?? $"Авто #{carId}";
+
             new ExcelBuilder(filePath)
                 .AddHeader("Сводка по заправкам и расходу ГСМ", 0, 4)
+                .AddParagraph($"Гос.номер автомобиля: {carInfo}", 0)
                 .AddParagraph($"за период с {startDate:dd.MM.yyyy} по {endDate:dd.MM.yyyy}", 0)
                 .AddTable([14, 12, 12, 14], GetData(carId, startDate, endDate))
                 .Build();
