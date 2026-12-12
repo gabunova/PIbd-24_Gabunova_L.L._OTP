@@ -59,7 +59,7 @@ internal class PdfBuilder
         chart.DataLabel.Type = DataLabelType.Percent;
         chart.DataLabel.Position = DataLabelPosition.OutsideEnd;
         chart.Width = Unit.FromCentimeter(16);
-        chart.Height = Unit.FromCentimeter(12);
+        chart.Height = Unit.FromCentimeter(10);
 
         var titleParagraph = chart.TopArea.AddParagraph(title);
         titleParagraph.Format.Font.Bold = true;
@@ -67,7 +67,8 @@ internal class PdfBuilder
 
         chart.PlotArea.LineFormat.Width = 1;
         chart.PlotArea.LineFormat.Visible = true;
-        chart.TopArea.AddLegend();
+        var legend = chart.RightArea.AddLegend();
+        legend.Format.Font.Size = 9;
 
         section.Add(chart);
         return this;
