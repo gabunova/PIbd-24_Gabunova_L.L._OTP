@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using ProjectFuelAccounting.Reports;
 using ProjectFuelAccounting.Repositories;
 using ProjectFuelAccounting.Repositories.Implementations;
 using Serilog;
@@ -28,6 +29,9 @@ internal static class Program
         container.RegisterType<IRouteRepository, RouteRepository>(new TransientLifetimeManager());
         container.RegisterType<IRefuelRepository, RefuelRepository>(new TransientLifetimeManager());
         container.RegisterType<IShiftRepository, ShiftRepository>(new TransientLifetimeManager());
+        container.RegisterType<DocReport>(new TransientLifetimeManager());
+        container.RegisterType<TableReport>(new TransientLifetimeManager());
+        container.RegisterType<ChartReport>(new TransientLifetimeManager());
         return container;
     }
 
