@@ -72,4 +72,40 @@ public partial class FormFuelAccounting : Form
             MessageBox.Show(ex.Message, "Ошибка при загрузке", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
+
+    private void DirectoryReportToolStripMenuItem_Click(object? sender, EventArgs e)
+    {
+        try
+        {
+            _container.Resolve<FormDirectoryReport>().ShowDialog();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "Ошибка при загрузке", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void CarFuelReportToolStripMenuItem_Click(object? sender, EventArgs e)
+    {
+        try
+        {
+            _container.Resolve<FormCarFuelReport>().ShowDialog();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "Ошибка при загрузке", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void RefuelChartReportToolStripMenuItem_Click(object? sender, EventArgs e)
+    {
+        try
+        {
+            _container.Resolve<FormRefuelChartReport>().ShowDialog();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(ex.Message, "Ошибка при загрузке", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
 }
